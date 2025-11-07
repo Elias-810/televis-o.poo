@@ -1,30 +1,30 @@
 public class Quadrado {
-    // Atributos
+    // Atributos da classe Quadrado
     double lado;
     double area;
     double perimetro;
 
-    // Construtor
-    public Quadrado(double lado) {
+    // Método Construtor
+    Quadrado(double lado, double area, double perimetro) {
         this.lado = lado;
-        calcularArea();
-        calcularPerimetro();
+        this.area = area;
+        this.perimetro = perimetro;
     }
 
-    // Métodos próprios
+    // Método para calcular a área (lado * lado)
     void calcularArea() {
         this.area = lado * lado;
     }
 
+    // Método para calcular o perímetro (4 * lado)
     void calcularPerimetro() {
-        this.perimetro = lado * 4;
+        this.perimetro = 4 * lado;
     }
 
+    // Método para imprimir os resultados
     void imprimir() {
-        System.out.println("=== Quadrado ===");
-        System.out.println("Lado: " + lado);
-        System.out.println("Área: " + area);
-        System.out.println("Perímetro: " + perimetro);
-        System.out.println("----------------------------");
+        System.out.println("Lado: " + this.lado);
+        System.out.println("Área: " + this.area);
+        System.out.println("Perímetro: " + this.perimetro);
     }
 }

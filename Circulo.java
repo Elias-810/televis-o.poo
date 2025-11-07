@@ -1,32 +1,31 @@
-
-
 public class Circulo {
-    // Atributos
+    // Atributos da classe Circulo
     double raio;
     double area;
     double perimetro;
+    double pi = 3.14;
 
-    // Construtor
-    public Circulo(double raio) {
+    // Método Construtor
+    Circulo(double raio, double area, double perimetro) {
         this.raio = raio;
-        calcularArea();
-        calcularPerimetro();
+        this.area = area;
+        this.perimetro = perimetro;
     }
 
-    // Métodos próprios
+    // Método para calcular a área (π * r * r)
     void calcularArea() {
-        this.area = Math.PI * raio * raio;
+        this.area = pi * raio * raio;
     }
 
+    // Método para calcular o perímetro (2 * π * r)
     void calcularPerimetro() {
-        this.perimetro = 2 * Math.PI * raio;
+        this.perimetro = 2 * pi * raio;
     }
 
+    // Método para imprimir os resultados
     void imprimir() {
-        System.out.println("=== Círculo ===");
-        System.out.println("Raio: " + raio);
-        System.out.println("Área: " + String.format("%.2f", area));
-        System.out.println("Perímetro: " + String.format("%.2f", perimetro));
-        System.out.println("----------------------------");
+        System.out.println("Raio: " + this.raio);
+        System.out.println("Área: " + this.area);
+        System.out.println("Perímetro: " + this.perimetro);
     }
 }
