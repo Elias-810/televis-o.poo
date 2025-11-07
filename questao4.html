@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    
+</head>
+<body>
+    <h1>Filtro de Nacionalidade</h1>
+
+    <label for="nacionalidade">Escolha uma nacionalidade:</label>
+    <select id="nacionalidade">
+        <option value="Brasil">Brasil</option>
+        <option value="Argentina">Argentina</option>
+        <option value="EUA">EUA</option>
+        <option value="Alemanha">Alemanha</option>
+        <option value="China">China</option>
+        <option value="Japão">Japão</option>
+        <option value="França">França</option>
+        <option value="Austrália">Austrália</option>
+        <option value="Índia">Índia</option>
+        <option value="Egito">Egito</option>
+    </select>
+    <button onclick="filtrarPessoas()">Filtrar</button>
+
+    <table id="resultado">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Idade</th>
+                <th>Nacionalidade</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <script>
+        const pessoas = [
+             {nome:"Ana Méllany", idade: 16, nacionalidade: "Brasil" },
+             { nome: "Maria", idade: 25, nacionalidade: "Argentina" },
+             { nome: "João", idade: 15, nacionalidade: "EUA" },
+             { nome: "Carla", idade: 18, nacionalidade: "Alemanha" },
+             { nome: "Caio Murilo", idade: 14, nacionalidade: "China" },
+             { nome: "Lucas Manoel", idade: 22, nacionalidade: "França" },
+             { nome: "Rebeca", idade: 33, nacionalidade: "Japão" },
+             { nome: "Luis Felipe", idade: 29, nacionalidade: "Austrália" },
+             { nome: "Saulo", idade: 37, nacionalidade: "Índia" },
+             { nome: "Lívia", idade: 26, nacionalidade: "Egito" }];
+        
+
+        function filtrarPessoas() {
+            
+            const nacionalidadeSelecionada = document.getElementById("nacionalidade").value;
+            const resultado = pessoas.filter(pessoa => pessoa.nacionalidade === nacionalidadeSelecionada);
+
+            const tbody = document.querySelector("#resultado tbody");
+            tbody.innerHTML = "";
+
+            resultado.forEach(pessoa => {
+                const row = document.createElement("tr");
+                row.innerHTML = `<td>${pessoa.nome}</td><td>${pessoa.idade}</td><td>${pessoa.nacionalidade}</td>`;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+
+</body>
+</html>
